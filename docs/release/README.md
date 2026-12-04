@@ -29,4 +29,4 @@ Open `app-store/MacCleanup.xcodeproj` in Xcode and select the **Mac Cleanup** sc
 
 No upload, publication or notarization is part of the local release checks.
 
-The [CI configuration](ci.yml) contains the Rust, Swift and Store checks. To enable GitHub Actions, install it at `.github/workflows/ci.yml` using an account credential with workflow permission.
+[GitHub Actions](../../.github/workflows/ci.yml) runs the Rust checks, builds and tests the direct app with its bundled CLI, and tests and archives the folder-scoped edition.
