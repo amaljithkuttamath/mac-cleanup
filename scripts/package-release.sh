@@ -13,9 +13,9 @@ ditto -c -k --keepParent "$app" "$work/$name"
 ditto -x -k "$work/$name" "$work/unpacked"
 bundle="$work/unpacked/Mac Cleanup.app"
 codesign --verify --deep --strict "$bundle"
-lipo -verify_arch "$arch" "$bundle/Contents/MacOS/Macctl"
+lipo "$bundle/Contents/MacOS/Macctl" -verify_arch "$arch"
 engine="$bundle/Contents/Helpers/macctl"
-lipo -verify_arch "$arch" "$engine"
+lipo "$engine" -verify_arch "$arch"
 "$engine" --state-dir "$work/state" version | jq -e --arg v "$version" '.status == "ok" and .data.version == $v' >/dev/null
 (cd "$work" && shasum -a 256 "$name" > SHA256SUMS && shasum -a 256 -c SHA256SUMS)
 mkdir -p "$output"
