@@ -21,3 +21,37 @@ jobs:
         run: |
           xcodebuild -project app-store/MacCleanup.xcodeproj -scheme "Mac Cleanup" -destination 'platform=macOS' -only-testing:FolderTests CODE_SIGN_IDENTITY=- test
           xcodebuild -project app-store/MacCleanup.xcodeproj -scheme "Mac Cleanup" -archivePath "$RUNNER_TEMP/Mac Cleanup.xcarchive" CODE_SIGN_IDENTITY=- archive
+      - name: Verify the downloadable ZIP and checksum
+        if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+        run: ./scripts/package-release.sh
+      - name: Pass the tested archive to the release job
+        if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+        uses: actions/upload-artifact@v4
+        with:
+          name: direct-download
+          path: dist/release/
+          if-no-files-found: error
+          overwrite: true
+  release:
+    name: Publish tagged build
+    needs: check
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: direct-download
+          path: dist/release
+      - name: Attach ZIP and SHA-256 checksum to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/publish-release.sh

@@ -2,6 +2,21 @@
 
 The direct edition includes the Rust CLI, whole-Mac maintenance tools and their existing permission checks. The Mac App Store edition is a separate native target that runs within App Sandbox and scans folders selected in the system picker. Its menu bar shows available disk space. The editions have distinct bundle IDs and state.
 
+## Publish a tag to GitHub
+
+Push a tag on the commit you want to release. For example, after checking out that commit:
+
+```sh
+git tag v0.2.0-rc.2
+git push origin v0.2.0-rc.2
+```
+
+GitHub Actions runs the macOS build and tests, packages the tested direct app with its bundled CLI, then checks the signature and CLI version again after extracting the ZIP. The release job attaches the architecture-specific ZIP and `SHA256SUMS` to the matching GitHub Release. Verify the download by running `shasum -a 256 -c SHA256SUMS` in the directory containing both files.
+
+Use a plain version tag such as `v0.2.0` for a stable release. Other tags, including `v0.2.0-rc.2`, create prereleases. A version tag must match the app’s base version in `Cargo.toml`. Builds use ad-hoc signing until Apple distribution credentials are configured. Push tags from your Git client so GitHub emits the push event.
+
+The workflow stages a new release as a draft and publishes it after upload. An existing release keeps its title, notes, and published assets. Retry an interrupted upload with **Re-run failed jobs** to reuse the same ZIP. A matching uploaded pair is verified and preserved.
+
 ## Direct download
 
 On the target Mac architecture, run:
@@ -27,6 +42,6 @@ Open `app-store/MacCleanup.xcodeproj` in Xcode and select the **Mac Cleanup** sc
 4. Create the macOS listing with the verified scope in [the listing draft](store-listing.md). Publish the [support](support.md) and [privacy](privacy.md) content at public URLs, add a monitored support contact, complete the age rating, pricing and release settings, and attach a current screenshot from the Store edition.
 5. Submit the tested build and review notes. Confirm the public product name and App Store Connect availability first. Apple’s guidance for a name containing “Mac” calls for a distinctive additional word. “Cleanup” describes this utility’s function. [Apple trademark guidelines](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html)
 
-No upload, publication or notarization is part of the local release checks.
+Local release checks run without uploading or publishing.
 
 [GitHub Actions](../../.github/workflows/ci.yml) runs the Rust checks, builds and tests the direct app with its bundled CLI, and tests and archives the folder-scoped edition.

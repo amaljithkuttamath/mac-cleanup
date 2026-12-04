@@ -8,7 +8,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-276763" alt="MIT license"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/amaljithkuttamath/mac-cleanup/releases/tag/v0.2.0-rc.1">Download the prerelease</a> ·
+  <a href="https://github.com/amaljithkuttamath/mac-cleanup/releases">Download the prerelease</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="docs/cli.md">CLI &amp; API reference</a>
 </p>
@@ -32,7 +32,7 @@ Space Explorer breaks a folder down by size. The direct edition also includes du
 | Menu bar | System monitors and shortcuts to tools | Available disk space and a shortcut to the main window |
 | Availability | Apple Silicon prerelease with the Rust CLI bundled | Xcode project for Apple Silicon and Intel |
 
-The current direct ZIP is ad-hoc signed. Apple notarization is pending, so Gatekeeper may prevent the downloaded app from opening. Both editions target macOS 14 or later. The folder-scoped edition is available to build locally. [Release notes and checksum](https://github.com/amaljithkuttamath/mac-cleanup/releases/tag/v0.2.0-rc.1)
+The current direct ZIP is ad-hoc signed. Apple notarization is pending, so Gatekeeper may prevent the downloaded app from opening. Both editions target macOS 14 or later. The folder-scoped edition is available to build locally. [Release notes and checksum](https://github.com/amaljithkuttamath/mac-cleanup/releases)
 
 ### A closer look
 
