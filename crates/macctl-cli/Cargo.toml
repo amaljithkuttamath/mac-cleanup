@@ -1,0 +1,23 @@
+[package]
+name = "macctl-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+macctl-engine.workspace = true
+macctl-core.workspace = true
+macctl-macos.workspace = true
+macctl-store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+
+[[bin]]
+name = "macctl"
+path = "src/main.rs"
+
+[dev-dependencies]
+tempfile.workspace = true
+rusqlite.workspace = true

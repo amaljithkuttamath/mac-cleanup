@@ -1,0 +1,20 @@
+[package]
+name = "macctl-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+macctl-core.workspace = true
+macctl-macos.workspace = true
+macctl-store.workspace = true
+macctl-executor.workspace = true
+macctl-providers.workspace = true
+macctl-automation.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+libc.workspace = true
+macctl-native-storage.workspace = true
+[dev-dependencies]
+tempfile.workspace = true

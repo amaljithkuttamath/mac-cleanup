@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>Snapshots</key><array><dict><key>SnapshotUUID</key><string>11111111-2222-3333-4444-555555555555</string><key>Name</key><string>fixture-snapshot</string><key>XID</key><integer>123</integer><key>Purgeable</key><true/></dict></array></dict></plist>

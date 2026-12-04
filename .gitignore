@@ -1,0 +1,11 @@
+/target/
+/dist/
+.DS_Store
+.superpowers/
+
+/app/.build/
+/app/.swiftpm/
+
+# Local Xcode state
+xcuserdata/
+*.xcuserstate
