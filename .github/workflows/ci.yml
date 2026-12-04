@@ -1,0 +1,23 @@
+name: Mac Cleanup
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: rustup toolchain install 1.94.0 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.94.0 fmt --all --check
+      - run: cargo +1.94.0 clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo +1.94.0 test --workspace --locked -- --test-threads=1
+      - run: cargo +1.94.0 build --release --locked
+      - name: Package direct edition
+        run: ./scripts/build-app.sh
+      - name: Test the app with its packaged engine
+        run: MACCTL_TEST_ENGINE="$PWD/dist/Mac Cleanup.app/Contents/Helpers/macctl" swift test --package-path app
+      - name: Test and archive the folder-scoped edition
+        run: |
+          xcodebuild -project app-store/MacCleanup.xcodeproj -scheme "Mac Cleanup" -destination 'platform=macOS' -only-testing:FolderTests CODE_SIGN_IDENTITY=- test
+          xcodebuild -project app-store/MacCleanup.xcodeproj -scheme "Mac Cleanup" -archivePath "$RUNNER_TEMP/Mac Cleanup.xcarchive" CODE_SIGN_IDENTITY=- archive
